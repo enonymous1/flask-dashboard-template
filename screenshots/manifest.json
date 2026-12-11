@@ -1,6 +1,6 @@
 {
-  "commit": "f5c967a2ac2d47174f74d1986383fc28b252d909",
-  "captured_at": "2026-12-11T15:00:27.045029+00:00",
+  "commit": "231827980f33003e37162bed7cffb1f824b2ae32",
+  "captured_at": "2026-12-11T15:16:39.975847+00:00",
   "source": "frozen demo (scripts/freeze_demo.py), dashboard page, default slate palette; dark via --force-dark-mode (Auto theme, dark OS preference), light is the plain default",
   "shots": [
     {
