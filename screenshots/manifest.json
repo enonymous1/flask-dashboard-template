@@ -1,1 +1,17 @@
-{"captured":"2026-12-11","commit":"pending","screenshots":[{"file":"desktop.png","height":900,"width":1440},{"file":"mobile.png","height":844,"width":390}],"source":"frozen demo (scripts/freeze_demo.py), dashboard page, dark theme (Auto with dark OS preference); light theme also eyeball-verified at capture time"}
+{
+  "captured": "2026-12-11",
+  "commit": "fd92cbaed91dcc4a5275e4f38f391db71d3b8778",
+  "screenshots": [
+    {
+      "file": "desktop.png",
+      "height": 900,
+      "width": 1440
+    },
+    {
+      "file": "mobile.png",
+      "height": 844,
+      "width": 390
+    }
+  ],
+  "source": "frozen demo (scripts/freeze_demo.py), dashboard page, dark theme (Auto with dark OS preference); light theme also eyeball-verified at capture time"
+}
