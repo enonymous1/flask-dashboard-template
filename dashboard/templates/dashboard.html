@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard &middot; {{ project_name }}{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<section class="stat-grid" aria-label="Summary">
+  <div class="stat-card stat-blue">
+    <div class="stat-value">{{ stats.users }}</div>
+    <div class="stat-label">Users</div>
+  </div>
+  <div class="stat-card stat-teal">
+    <div class="stat-value">{{ stats.admins }}</div>
+    <div class="stat-label">Admins</div>
+  </div>
+  <div class="stat-card stat-amber">
+    <div class="stat-value">{{ stats.open_items }}</div>
+    <div class="stat-label">Open items</div>
+  </div>
+  <div class="stat-card stat-green">
+    <div class="stat-value">{{ stats.total_items }}</div>
+    <div class="stat-label">Total items</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header"><h2>Items</h2></div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Owner</th>
+            <th scope="col">Status</th><th scope="col">Updated</th></tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item['name'] }}</td>
+          <td>{{ item['owner'] }}</td>
+          <td><span class="badge badge-{{ item['status'] }}">
+            {{ item['status'] }}</span></td>
+          <td>{{ item['updated_at'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="muted">No items yet. Seed the demo
+          data or add your own table here.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

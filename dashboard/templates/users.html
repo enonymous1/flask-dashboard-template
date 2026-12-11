@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Users &middot; {{ project_name }}{% endblock %}
+{% block heading %}Users{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h2>All users</h2>
+    <button type="button" class="btn btn-primary" data-modal-open="add-user-modal">
+      + Add user</button>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Username</th><th scope="col">Display name</th>
+            <th scope="col">Role</th><th scope="col">Created</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user['username'] }}</td>
+          <td>{{ user['display_name'] }}</td>
+          <td><span class="badge badge-{{ user['role'] }}">{{ user['role'] }}</span></td>
+          <td>{{ user['created_at'] }}</td>
+          <td class="row-actions">
+            {% if user['id'] != current_user['id'] %}
+            <form method="post"
+                  action="{{ url_for('main.delete_user', user_id=user['id']) }}"
+                  data-confirm="Delete user {{ user['username'] }}?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" class="btn btn-danger btn-small">Delete</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="add-user-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true"
+       aria-labelledby="add-user-title">
+    <div class="modal-header">
+      <h2 id="add-user-title">Add user</h2>
+      <button type="button" class="icon-button" data-modal-close
+              aria-label="Close">&times;</button>
+    </div>
+    <form method="post" action="{{ url_for('main.users') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="new-username">Username</label>
+      <input id="new-username" name="username" autocomplete="off" required>
+      <label for="new-display-name">Display name</label>
+      <input id="new-display-name" name="display_name" required>
+      <label for="new-role">Role</label>
+      <select id="new-role" name="role">
+        <option value="user">User</option>
+        <option value="admin">Admin</option>
+      </select>
+      <label for="new-password">Password (at least 8 characters)</label>
+      <input id="new-password" name="password" type="password"
+             autocomplete="new-password" required minlength="8">
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Create user</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign in &middot; {{ project_name }}{% endblock %}
+{% block plain_content %}
+<section class="card login-card">
+  <h1>Sign in</h1>
+  <form method="post" action="{{ url_for('main.login') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password"
+           autocomplete="current-password" required>
+    <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+  </form>
+  <p class="muted">Demo accounts are documented in the README
+     (demo-only; never use them in production).</p>
+</section>
+{% endblock %}
