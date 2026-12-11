@@ -205,9 +205,10 @@ def capture(root: Path, browser: str) -> list[Path]:
         "commit": git_commit(root),
         "captured_at": datetime.now(timezone.utc).isoformat(),
         "source": (
-            "frozen demo (scripts/freeze_demo.py), dashboard page; "
-            "dark via --force-dark-mode (Auto theme, dark OS "
-            "preference), light is the plain default"
+            "frozen demo (scripts/freeze_demo.py), dashboard page, "
+            "default slate palette; dark via --force-dark-mode "
+            "(Auto theme, dark OS preference), light is the plain "
+            "default"
         ),
         "shots": [
             {

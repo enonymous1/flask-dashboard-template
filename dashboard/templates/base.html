@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme-mode="auto" data-theme="light">
+<html lang="en" data-theme-mode="auto" data-theme="light" data-palette="slate">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,22 +8,35 @@
   <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}"
         type="image/svg+xml">
   <script>
-    // Pre-paint theme resolution: stored value is the MODE
-    // (light/dark/auto); Auto follows the OS. Runs before CSS paints
-    // so neither theme flashes.
+    // Pre-paint theme resolution: stored values are the MODE
+    // (light/dark/auto; Auto follows the OS) and the PALETTE
+    // (slate/ocean/forest/ember/plum). A stored visitor choice
+    // wins over the project defaults below (set at init time via
+    // init_project.py --mode/--palette; keep in sync with theme.js).
+    // Runs before CSS paints so neither theme flashes.
     (function () {
-      var mode = "auto";
+      var DEFAULT_MODE = "auto";
+      var DEFAULT_PALETTE = "slate";
+      var mode = DEFAULT_MODE;
+      var palette = DEFAULT_PALETTE;
       try {
-        var stored = localStorage.getItem("dashboard-theme-mode");
-        if (stored === "light" || stored === "dark" || stored === "auto") {
-          mode = stored;
+        var storedMode = localStorage.getItem("dashboard-theme-mode");
+        if (storedMode === "light" || storedMode === "dark" ||
+            storedMode === "auto") {
+          mode = storedMode;
         }
-      } catch (e) { /* storage unavailable: stay on Auto */ }
+        var storedPalette = localStorage.getItem("dashboard-theme-palette");
+        if (["slate", "ocean", "forest", "ember", "plum"]
+            .indexOf(storedPalette) !== -1) {
+          palette = storedPalette;
+        }
+      } catch (e) { /* storage unavailable: stay on defaults */ }
       var dark = mode === "dark" ||
         (mode === "auto" &&
          window.matchMedia("(prefers-color-scheme: dark)").matches);
       document.documentElement.setAttribute("data-theme-mode", mode);
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-palette", palette);
     })();
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">

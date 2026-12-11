@@ -1,16 +1,17 @@
-# __PROJECT_NAME__
+# flask-dashboard-template
 
-[![CI](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/ci.yml/badge.svg)](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/ci.yml)
-[![Pages](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/pages.yml/badge.svg)](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/pages.yml)
+[![CI](https://github.com/enonymous1/flask-dashboard-template/actions/workflows/ci.yml/badge.svg)](https://github.com/enonymous1/flask-dashboard-template/actions/workflows/ci.yml)
+[![Pages](https://github.com/enonymous1/flask-dashboard-template/actions/workflows/pages.yml/badge.svg)](https://github.com/enonymous1/flask-dashboard-template/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-__PROJECT_DESCRIPTION__
+GitHub template for Flask dashboards: app factory, SQLite, role auth with CSRF, Light/Dark/Auto modes with five accessible color palettes, fictional seed, and a frozen GitHub Pages demo.
 
-A Flask + Jinja2 dashboard: app factory, session login with roles
-(admin/user), SQLite via the stdlib, CSRF-protected forms, an
+Live demo: https://enonymous1.github.io/flask-dashboard-template/
+
+A Flask + Jinja2 dashboard shell: session login with roles
+(admin/user), SQLite via the stdlib, CSRF-protected forms, and an
 AdminLTE-style sidebar/topbar/card shell in hand-written CSS (no
-vendored framework, no CDN), Light/Dark/Auto theme picker, and a
-frozen static demo for GitHub Pages.
+vendored framework, no CDN).
 
 ## What it looks like
 
@@ -25,6 +26,37 @@ dashboard page) by `tools/capture_screenshots.py` — the standard
 desktop/mobile × dark/light set. `screenshots/manifest.json`
 records the commit they were taken at, so a stale shot is
 detectable.
+
+## Themes
+
+The top-bar theme picker has two groups: **Mode**
+(Light / Dark / Auto, where Auto follows the OS live) and
+**Palette** — five color palettes, each with a light and a dark
+variant, previewable live in the demo (the menu stays open while
+you try them). A visitor's stored choice wins over the project
+default.
+
+| Palette | Light accent | Dark accent |
+| --- | --- | --- |
+| Slate (default) | `#0b5cad` | `#4da3e8` |
+| Ocean | `#0e7490` | `#38bdf8` |
+| Forest | `#2f7d32` | `#7bc96f` |
+| Ember | `#b45309` | `#f59e0b` |
+| Plum | `#7e22ce` | `#c084fc` |
+
+Every palette/mode combination meets WCAG AA contrast
+(≥ 4.5:1) for text, muted text, on-accent, and sidebar pairings —
+guarded by computed-contrast tests, not eyeballed.
+
+Choose the generated project's defaults at init time
+(PowerShell, single line):
+
+```powershell
+python tools/init_project.py --name "My App" --description "What it does" --owner myuser --repo my-app --mode dark --palette ocean
+```
+
+`--mode` is `auto` (default), `light`, or `dark`; `--palette`
+is `slate` (default), `ocean`, `forest`, `ember`, or `plum`.
 
 ## Quick start
 

@@ -9,14 +9,22 @@ re-deriving them.
 
 1. On GitHub, click **Use this template** and create the new repo
    (or extract the push zip into a fresh directory).
-2. Run the init script to replace placeholders, reset the
-   CHANGELOG, and remove this file. PowerShell, single line:
+2. Run the init script to replace placeholders and the template's
+   own README identity (heading, description, badge/demo URLs),
+   set the default theme mode/palette, reset the CHANGELOG, and
+   remove this file. PowerShell, single line:
 
    ```powershell
-   python tools/init_project.py --name "My App" --description "What it does" --owner myuser --repo my-app
+   python tools/init_project.py --name "My App" --description "What it does" --owner myuser --repo my-app --mode dark --palette ocean
    ```
 
-   Init fails loudly if any placeholder token remains. The Python
+   `--mode` is `auto` (default), `light`, or `dark`; `--palette`
+   is `slate` (default), `ocean`, `forest`, `ember`, or `plum` —
+   five palettes, each with light and dark variants, previewable
+   live from the top-bar theme picker in the demo. A visitor's
+   stored choice wins over these defaults. Init fails loudly if
+   any placeholder token or piece of template identity remains.
+   The Python
    package stays named `dashboard` on purpose, so imports never
    need renaming; the distribution name in `pyproject.toml` is
    swapped to your repo name.
@@ -64,12 +72,24 @@ mirror it in the other:
 
 - [ ] Theme picker: single top-bar icon button, no visible text;
       sun = Light, moon = Dark, half-circle = Auto; dropdown with
-      icon + text label, checkmark + highlight on the active mode,
-      `menuitemradio` semantics, ArrowUp/ArrowDown/Home/End/Escape/
-      outside-click; Auto default following the OS live; stored
-      localStorage value is the mode; pre-paint head script sets
-      `data-theme-mode` + `data-theme` (no flash);
+      two labelled `menuitemradio` groups — Mode (Light/Dark/Auto,
+      icon + text) and Palette (Slate/Ocean/Forest/Ember/Plum with
+      bg/surface/accent swatches for the resolved theme) —
+      checkmark + highlight on the active item in each group,
+      ArrowUp/ArrowDown/Home/End/Escape/outside-click; palette
+      picks keep the menu open for live preview; Auto default
+      following the OS live; stored localStorage values are the
+      mode and palette (same key prefix, `-palette` suffix);
+      pre-paint head script sets `data-theme-mode` + `data-theme`
+      + `data-palette` (no flash);
       `<meta name="color-scheme" content="light dark">`.
+- [ ] Palette table: the same five palettes × light/dark core
+      tokens (bg/surface/text/muted/border/accent/on-accent/
+      scrollbar-thumb) verbatim in both templates, WCAG AA
+      (≥ 4.5:1) pairings guarded by computed-contrast tests;
+      `DEFAULT_MODE`/`DEFAULT_PALETTE` constants in sync between
+      pre-paint script and picker JS; init `--mode`/`--palette`
+      flags rewriting them.
 - [ ] Thin themed scrollbars with a stable gutter, site-wide.
 - [ ] Pages workflow split validate → build → deploy as separate
       jobs; action versions paired (checkout, setup-python,
@@ -79,11 +99,13 @@ mirror it in the other:
       this template has real dependencies).
 - [ ] `docs/workflows.md` listing every workflow/action with
       vendor, link, and typical usage.
-- [ ] README badges and the standard screenshot set
+- [ ] README presents as the finished template (real heading,
+      description, badge and live-demo URLs — never placeholder
+      tokens in badge URLs) and shows the standard screenshot set
       (desktop 1440x900 + mobile 390x844, each dark and light,
       shown as dark/light table pairs) with
       `screenshots/manifest.json` recording the capture commit.
 - [ ] CHANGELOG, SECURITY, CONTRIBUTING, MIT LICENSE, .gitignore.
 - [ ] Placeholder tokens and the init-script contract
-      (replace, reset CHANGELOG, remove TEMPLATE.md, fail on
-      leftovers).
+      (replace tokens + template identity, set theme defaults,
+      reset CHANGELOG, remove TEMPLATE.md, fail on leftovers).

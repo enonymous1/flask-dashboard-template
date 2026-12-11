@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- README presents as the finished template: real heading,
+  description, CI/Pages badges, and live-demo link instead of
+  placeholder tokens (which rendered as broken badge images on
+  GitHub). `tools/init_project.py` now also swaps that template
+  identity for the new project's and fails if any of it survives.
+- Five accessible color palettes (Slate, Ocean, Forest, Ember,
+  Plum), each with light and dark variants: the theme picker
+  gained a Palette group with swatches next to Mode
+  (Light/Dark/Auto), previewable live in the demo, stored per
+  visitor, WCAG AA pairings guarded by computed-contrast tests.
+  Init gains `--mode`/`--palette` to choose the generated
+  project's defaults. Default Slate adopts the canonical palette
+  shared with the static Pages template (slightly different from
+  the previous slate-ish values).
 - README now shows the standard desktop/mobile × dark/light
   screenshot set (dark/light table pairs) instead of a single
   dark pair, and a new `tools/capture_screenshots.py` captures
