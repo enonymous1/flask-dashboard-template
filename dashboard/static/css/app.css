@@ -293,8 +293,19 @@ html {
   border-radius: 4px;
 }
 
+/* App shell: the body is a viewport-height flex column so the
+   optional frozen-demo banner (injected above .layout) takes its
+   natural height — including wrapping to two lines on mobile —
+   and the layout fills exactly what remains. Nothing sizes itself
+   to 100vh, so banner + shell can never exceed the viewport and
+   push the sidebar user footer below the fold. The content region
+   scrolls internally when a page is taller than the viewport. */
 body {
   margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
@@ -309,14 +320,16 @@ h1, h2 { margin: 0 0 0.75rem; }
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-.layout { display: flex; min-height: 100vh; }
+.layout { display: flex; flex: 1; min-height: 0; }
 
-/* Sidebar */
+/* Sidebar: stretches to the layout height (viewport minus any
+   banner); the user footer sits at its bottom via margin-top:auto
+   and is visible at first paint. */
 .sidebar {
   width: 240px; flex: 0 0 240px;
   background: var(--sidebar-bg); color: var(--sidebar-text);
   display: flex; flex-direction: column;
-  position: sticky; top: 0; height: 100vh;
+  min-height: 0;
   overflow-y: auto; scrollbar-gutter: stable;
 }
 .brand {
@@ -341,14 +354,19 @@ h1, h2 { margin: 0 0 0.75rem; }
 .sidebar-user-name { color: var(--sidebar-text); font-weight: 600; }
 .sidebar-user-role { font-size: 0.85rem; text-transform: capitalize; }
 
-.main-column { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.main-column {
+  flex: 1; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column;
+}
 
-/* Topbar */
+/* Topbar: fixed-height shell row (content scrolls beneath it);
+   position:relative + z-index keep the theme menu above content. */
 .topbar {
+  flex: none;
   display: flex; align-items: center; gap: 0.75rem;
   padding: 0.6rem 1.25rem;
   background: var(--surface); border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 20;
+  position: relative; z-index: 20;
 }
 .topbar-plain { justify-content: space-between; }
 .topbar-title { font-size: 1.15rem; margin: 0; flex: 1; }
@@ -429,8 +447,11 @@ button[data-palette-choice="plum"] .dot-accent { background: var(--sw-plum-accen
 .theme-menu .theme-check { margin-left: auto; visibility: hidden; }
 .theme-menu button[aria-checked="true"] .theme-check { visibility: visible; }
 
-/* Content */
-.content { padding: 1.25rem; max-width: 1200px; width: 100%; margin: 0 auto; }
+/* Content: the one scrolling region of the shell. */
+.content {
+  flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable;
+  padding: 1.25rem; max-width: 1200px; width: 100%; margin: 0 auto;
+}
 .content-plain { display: flex; flex-direction: column; align-items: center; }
 
 .alert {
@@ -534,6 +555,7 @@ input:disabled { background: var(--surface-muted); color: var(--muted); }
 
 /* Frozen-demo banner/note (injected by scripts/freeze_demo.py) */
 .demo-banner {
+  flex: none;
   background: #b7791f; color: #ffffff; text-align: center;
   padding: 0.5rem 1rem; font-weight: 600;
 }
@@ -544,8 +566,11 @@ input:disabled { background: var(--surface-muted); color: var(--muted); }
 }
 
 @media (max-width: 860px) {
+  /* Off-canvas drawer: full viewport height over the banner when
+     open (top+bottom, never a hardcoded banner offset), so its
+     user footer is visible; closed it sits off-screen. */
   .sidebar {
-    position: fixed; left: 0; top: 0; z-index: 40;
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 40;
     transform: translateX(-100%); transition: transform 0.2s ease;
   }
   .sidebar.open { transform: translateX(0); box-shadow: var(--shadow); }

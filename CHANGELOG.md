@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- App-shell height fix: the frozen-demo banner pushed the shell
+  down by its own height (`.layout`/`.sidebar` were `100vh`), so
+  the page scrolled and the sidebar user footer sat below the
+  fold. The body is now a viewport-height (`100dvh`) flex column,
+  the banner takes its natural height, the layout fills the rest,
+  and the content region scrolls internally — the footer is
+  visible at first paint with or without the banner, desktop and
+  mobile. Guarded by `tests/test_shell_layout.py`.
 - README presents as the finished template: real heading,
   description, CI/Pages badges, and live-demo link instead of
   placeholder tokens (which rendered as broken badge images on
