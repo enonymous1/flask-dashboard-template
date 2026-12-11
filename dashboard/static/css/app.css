@@ -289,3 +289,16 @@ input:disabled { background: var(--surface-muted); color: var(--muted); }
   .sidebar-toggle { display: inline-block; }
   .content { padding: 1rem; }
 }
+
+@media (max-width: 640px) {
+  .content { padding: 0.75rem; }
+  .card { padding: 1rem; }
+  /* Stat cards pair up two-across instead of one tall stack. */
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .stat-card { padding: 0.9rem 1rem; }
+  .stat-value { font-size: 1.6rem; }
+  /* Let table cells wrap so every column stays visible at phone
+     width instead of clipping inside the scroll container. */
+  table { font-size: 0.9rem; }
+  th, td { padding: 0.5rem 0.4rem; white-space: normal; }
+}

@@ -38,8 +38,14 @@ re-deriving them.
 5. Push `main`, then set Settings → Pages → Source to
    **GitHub Actions** so the frozen demo deploys.
 6. Replace the screenshots in `screenshots/` with real captures of
-   your app (desktop 1440x900, mobile 390x844) and update
-   `screenshots/manifest.json` with the commit they were taken at.
+   your app — the standard set is desktop 1440x900 + mobile
+   390x844, each in dark and light, with `screenshots/manifest.json`
+   recording the commit they were taken at. One command (venv
+   active) captures all four from the frozen demo:
+
+   ```powershell
+   python tools/capture_screenshots.py
+   ```
 7. Delete `tools/init_project.py` once initialized (optional).
 
 ## What is intentionally not in the template
@@ -73,8 +79,10 @@ mirror it in the other:
       this template has real dependencies).
 - [ ] `docs/workflows.md` listing every workflow/action with
       vendor, link, and typical usage.
-- [ ] README badges, screenshot sizes (1440x900 + 390x844) and
-      `screenshots/manifest.json`.
+- [ ] README badges and the standard screenshot set
+      (desktop 1440x900 + mobile 390x844, each dark and light,
+      shown as dark/light table pairs) with
+      `screenshots/manifest.json` recording the capture commit.
 - [ ] CHANGELOG, SECURITY, CONTRIBUTING, MIT LICENSE, .gitignore.
 - [ ] Placeholder tokens and the init-script contract
       (replace, reset CHANGELOG, remove TEMPLATE.md, fail on

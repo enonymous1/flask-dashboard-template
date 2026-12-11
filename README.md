@@ -14,9 +14,17 @@ frozen static demo for GitHub Pages.
 
 ## What it looks like
 
-![Desktop](screenshots/desktop.png)
+| <img src="screenshots/desktop-dark.png" width="480" alt="Dashboard, dark mode — sidebar, stat cards, and items table"> | <img src="screenshots/desktop-light.png" width="480" alt="The same dashboard, light mode"> |
+| --- | --- |
 
-![Mobile](screenshots/mobile.png)
+| <img src="screenshots/mobile-dark.png" width="300" alt="Dashboard on a phone, dark mode"> | <img src="screenshots/mobile-light.png" width="300" alt="Dashboard on a phone, light mode"> |
+| --- | --- |
+
+Captured from the real frozen demo (`scripts/freeze_demo.py`,
+dashboard page) by `tools/capture_screenshots.py` — the standard
+desktop/mobile × dark/light set. `screenshots/manifest.json`
+records the commit they were taken at, so a stale shot is
+detectable.
 
 ## Quick start
 
@@ -79,6 +87,13 @@ forms, and reload-restores behavior. The Pages workflow
 (validate → build → deploy, separate jobs) publishes it; set
 Settings → Pages → Source to **GitHub Actions**.
 
+Refresh the README screenshots from that frozen demo (all four
+shots plus the manifest, venv active):
+
+```powershell
+python tools/capture_screenshots.py
+```
+
 ## Project layout
 
 ```text
@@ -93,10 +108,10 @@ dashboard/            Flask package (generic name; no rename on init)
   templates/          Jinja2 templates (base, login, dashboard, ...)
   static/             hand-written CSS/JS, favicon (no CDN)
 scripts/              seed_demo.py, freeze_demo.py
-tools/init_project.py placeholder replacement for new projects
+tools/                init_project.py, capture_screenshots.py
 tests/                auth, roles, CSRF, config, freeze, init, workflows
 docs/workflows.md     every workflow/action: vendor, link, typical use
-screenshots/          desktop 1440x900 + mobile 390x844 + manifest
+screenshots/          desktop/mobile x dark/light + manifest
 ```
 
 ## Tests

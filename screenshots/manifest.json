@@ -1,17 +1,31 @@
 {
-  "captured": "2026-12-11",
-  "commit": "fd92cbaed91dcc4a5275e4f38f391db71d3b8778",
-  "screenshots": [
+  "commit": "4345f8a2727d266dd9547b6b56bce4631cc4b219",
+  "captured_at": "2026-12-11T14:42:52.511572+00:00",
+  "source": "frozen demo (scripts/freeze_demo.py), dashboard page; dark via --force-dark-mode (Auto theme, dark OS preference), light is the plain default",
+  "shots": [
     {
-      "file": "desktop.png",
+      "file": "desktop-dark.png",
+      "width": 1440,
       "height": 900,
-      "width": 1440
+      "theme": "dark"
     },
     {
-      "file": "mobile.png",
+      "file": "desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "file": "mobile-dark.png",
+      "width": 390,
       "height": 844,
-      "width": 390
+      "theme": "dark"
+    },
+    {
+      "file": "mobile-light.png",
+      "width": 390,
+      "height": 844,
+      "theme": "light"
     }
-  ],
-  "source": "frozen demo (scripts/freeze_demo.py), dashboard page, dark theme (Auto with dark OS preference); light theme also eyeball-verified at capture time"
+  ]
 }
