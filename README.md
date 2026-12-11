@@ -58,6 +58,18 @@ python tools/init_project.py --name "My App" --description "What it does" --owne
 `--mode` is `auto` (default), `light`, or `dark`; `--palette`
 is `slate` (default), `ocean`, `forest`, `ember`, or `plum`.
 
+## Shell
+
+AdminLTE-style shell in hand-written CSS/JS (no vendored
+framework, no CDN, inline SVG icons): grouped sidebar nav with
+icons and a real open-items count badge, desktop collapse to an
+icon rail (persisted, restored pre-paint; mobile keeps the
+off-canvas drawer), skip links, breadcrumb content header,
+header user menu (Settings / CSRF sign-out), stat cards with
+icons, card-footer pattern, and a slim app footer. The shell
+fits the viewport exactly with or without the frozen-demo
+banner; content is the one scrolling region.
+
 ## Quick start
 
 PowerShell (Windows), one command per line:

@@ -4,24 +4,49 @@
 {% block content %}
 <section class="stat-grid" aria-label="Summary">
   <div class="stat-card stat-blue">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.5"></circle>
+      <path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"></path>
+      <path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"></path>
+    </svg>
     <div class="stat-value">{{ stats.users }}</div>
     <div class="stat-label">Users</div>
   </div>
   <div class="stat-card stat-teal">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"></path>
+      <path d="M9 12l2 2 4-4"></path>
+    </svg>
     <div class="stat-value">{{ stats.admins }}</div>
     <div class="stat-label">Admins</div>
   </div>
   <div class="stat-card stat-amber">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+      <path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"></path>
+    </svg>
     <div class="stat-value">{{ stats.open_items }}</div>
     <div class="stat-label">Open items</div>
   </div>
   <div class="stat-card stat-green">
+    <svg class="stat-icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path>
+      <path d="M4 19a2 2 0 0 1 2-2h13"></path>
+    </svg>
     <div class="stat-value">{{ stats.total_items }}</div>
     <div class="stat-label">Total items</div>
   </div>
 </section>
 
-<section class="card">
+<section class="card" id="items">
   <div class="card-header"><h2>Items</h2></div>
   <div class="table-scroll">
     <table>
@@ -44,6 +69,11 @@
         {% endfor %}
       </tbody>
     </table>
+  </div>
+  <div class="card-footer">
+    <span class="muted">{{ stats.open_items }} open of
+      {{ stats.total_items }} items</span>
+    <a href="{{ url_for('main.dashboard') }}#items">View all items</a>
   </div>
 </section>
 {% endblock %}

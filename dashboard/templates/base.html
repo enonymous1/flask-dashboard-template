@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" data-theme-mode="auto" data-theme="light" data-palette="slate">
+<html lang="en" data-theme-mode="auto" data-theme="light" data-palette="slate"
+      data-sidebar="expanded">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,12 +14,14 @@
     // (slate/ocean/forest/ember/plum). A stored visitor choice
     // wins over the project defaults below (set at init time via
     // init_project.py --mode/--palette; keep in sync with theme.js).
-    // Runs before CSS paints so neither theme flashes.
+    // Also restores the desktop sidebar collapsed/expanded state.
+    // Runs before CSS paints so neither theme nor rail flashes.
     (function () {
       var DEFAULT_MODE = "auto";
       var DEFAULT_PALETTE = "slate";
       var mode = DEFAULT_MODE;
       var palette = DEFAULT_PALETTE;
+      var sidebar = "expanded";
       try {
         var storedMode = localStorage.getItem("dashboard-theme-mode");
         if (storedMode === "light" || storedMode === "dark" ||
@@ -30,6 +33,9 @@
             .indexOf(storedPalette) !== -1) {
           palette = storedPalette;
         }
+        if (localStorage.getItem("dashboard-sidebar-collapsed") === "1") {
+          sidebar = "collapsed";
+        }
       } catch (e) { /* storage unavailable: stay on defaults */ }
       var dark = mode === "dark" ||
         (mode === "auto" &&
@@ -37,51 +43,115 @@
       document.documentElement.setAttribute("data-theme-mode", mode);
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
       document.documentElement.setAttribute("data-palette", palette);
+      document.documentElement.setAttribute("data-sidebar", sidebar);
     })();
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 {% if current_user %}
+<a class="skip-link" href="#main-nav">Skip to navigation</a>
 <div class="layout">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="{{ url_for('main.dashboard') }}">
+    <a class="brand" href="{{ url_for('main.dashboard') }}"
+       aria-label="{{ project_name }} home" title="{{ project_name }}">
       <span class="brand-mark" aria-hidden="true">&#9638;</span>
       <span class="brand-name">{{ project_name }}</span>
     </a>
-    <nav class="sidebar-nav" aria-label="Main">
-      <a href="{{ url_for('main.dashboard') }}"
+    <nav class="sidebar-nav" id="main-nav" aria-label="Main" tabindex="-1">
+      <div class="nav-section" aria-hidden="true">Main</div>
+      <a href="{{ url_for('main.dashboard') }}" aria-label="Dashboard"
+         title="Dashboard"
          {% if request.endpoint == 'main.dashboard' %}class="active" aria-current="page"{% endif %}>
-        Dashboard</a>
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+          <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+          <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+        </svg>
+        <span class="nav-label">Dashboard</span>
+        {% if nav_open_items %}
+        <span class="nav-badge"
+              aria-label="{{ nav_open_items }} open items"
+              title="{{ nav_open_items }} open items">{{ nav_open_items }}</span>
+        {% endif %}
+      </a>
+      <div class="nav-section" aria-hidden="true">Manage</div>
       {% if current_user['role'] == 'admin' %}
-      <a href="{{ url_for('main.users') }}"
+      <a href="{{ url_for('main.users') }}" aria-label="Users" title="Users"
          {% if request.endpoint == 'main.users' %}class="active" aria-current="page"{% endif %}>
-        Users</a>
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5"></circle>
+          <path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"></path>
+          <path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"></path>
+        </svg>
+        <span class="nav-label">Users</span>
+      </a>
       {% endif %}
-      <a href="{{ url_for('main.settings') }}"
+      <a href="{{ url_for('main.settings') }}" aria-label="Settings"
+         title="Settings"
          {% if request.endpoint == 'main.settings' %}class="active" aria-current="page"{% endif %}>
-        Settings</a>
+        <svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+          <circle cx="15" cy="7" r="2"></circle>
+          <circle cx="9" cy="17" r="2"></circle>
+        </svg>
+        <span class="nav-label">Settings</span>
+      </a>
     </nav>
-    <div class="sidebar-user">
-      <div class="sidebar-user-name">{{ current_user['display_name'] }}</div>
-      <div class="sidebar-user-role">{{ current_user['role'] }}</div>
+    <div class="sidebar-user" title="{{ current_user['display_name'] }} ({{ current_user['role'] }})">
+      <span class="avatar" aria-hidden="true">{{ user_initials }}</span>
+      <span class="sidebar-user-text">
+        <span class="sidebar-user-name">{{ current_user['display_name'] }}</span>
+        <span class="sidebar-user-role">{{ current_user['role'] }}</span>
+      </span>
     </div>
   </aside>
   <div class="main-column">
     <header class="topbar">
       <button type="button" class="icon-button sidebar-toggle"
               id="sidebar-toggle" aria-label="Toggle navigation"
-              aria-controls="sidebar" aria-expanded="false">&#9776;</button>
-      <h1 class="topbar-title">{% block heading %}{{ project_name }}{% endblock %}</h1>
+              aria-controls="sidebar" aria-expanded="true">&#9776;</button>
+      <span class="topbar-project">{{ project_name }}</span>
       <div class="topbar-actions">
         {% include "_theme_picker.html" %}
-        <form method="post" action="{{ url_for('main.logout') }}">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-          <button type="submit" class="btn btn-ghost">Sign out</button>
-        </form>
+        <div class="user-menu">
+          <button type="button" class="user-menu-button" id="user-menu-button"
+                  aria-haspopup="menu" aria-expanded="false"
+                  aria-label="Account menu for {{ current_user['display_name'] }}">
+            <span class="avatar avatar-small" aria-hidden="true">{{ user_initials }}</span>
+            <span class="user-menu-name">{{ current_user['display_name'] }}</span>
+            <span class="user-menu-chevron" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="user-menu-dropdown" id="user-menu-dropdown"
+               role="menu" aria-label="Account" hidden>
+            <a role="menuitem" href="{{ url_for('main.settings') }}">Settings</a>
+            <form method="post" action="{{ url_for('main.logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <button type="submit" role="menuitem">Sign out</button>
+            </form>
+          </div>
+        </div>
       </div>
     </header>
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
+      {% set page_title = self.heading()|trim %}
+      <div class="content-header">
+        <h1>{{ page_title }}</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="{{ url_for('main.dashboard') }}">Home</a></li>
+            <li aria-current="page">{{ page_title }}</li>
+          </ol>
+        </nav>
+      </div>
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
           <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
@@ -89,6 +159,10 @@
       {% endwith %}
       {% block content %}{% endblock %}
     </main>
+    <footer class="app-footer">
+      <span>{{ project_name }} &middot; v{{ app_version }}</span>
+      <span class="app-footer-note">Hand-written CSS &middot; no CDN</span>
+    </footer>
   </div>
 </div>
 {% else %}
@@ -96,7 +170,7 @@
   <span class="brand-name">{{ project_name }}</span>
   {% include "_theme_picker.html" %}
 </header>
-<main class="content content-plain">
+<main class="content content-plain" id="main-content" tabindex="-1">
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% for category, message in messages %}
       <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
@@ -104,6 +178,10 @@
   {% endwith %}
   {% block plain_content %}{% endblock %}
 </main>
+<footer class="app-footer">
+  <span>{{ project_name }} &middot; v{{ app_version }}</span>
+  <span class="app-footer-note">Hand-written CSS &middot; no CDN</span>
+</footer>
 {% endif %}
 <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>

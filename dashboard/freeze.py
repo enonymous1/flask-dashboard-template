@@ -50,6 +50,7 @@ def _rewrite(html: str) -> str:
     html = html.replace('src="/static/', 'src="static/')
     for route, filename in PAGES.items():
         html = html.replace(f'href="{route}"', f'href="{filename}"')
+        html = html.replace(f'href="{route}#', f'href="{filename}#')
         html = html.replace(f'action="{route}"', f'action="{filename}"')
     # Logout and other POST-only actions have no static target.
     html = re.sub(r'action="/[a-z0-9/_-]*"', 'action="#"', html)

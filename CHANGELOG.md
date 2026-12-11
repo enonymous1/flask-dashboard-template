@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- AdminLTE-v4-inspired shell set (hand-written CSS/JS, no
+  AdminLTE/Bootstrap import): desktop sidebar collapse to a
+  persisted icon rail (mobile keeps the off-canvas drawer),
+  skip links, breadcrumb content header, header user menu with
+  initials avatar (Settings / CSRF sign-out), grouped icon nav
+  with a real open-items count badge, stat-card icons,
+  card-footer pattern, and a slim pinned app footer. Guarded by
+  `tests/test_adminlte_shell.py`.
 - App-shell height fix: the frozen-demo banner pushed the shell
   down by its own height (`.layout`/`.sidebar` were `100vh`), so
   the page scrolled and the sidebar user footer sat below the

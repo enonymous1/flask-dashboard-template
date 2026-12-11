@@ -64,6 +64,12 @@ re-deriving them.
 - Vendored AdminLTE/Bootstrap or CDN links — the shell is
   hand-written CSS so the app works offline.
 
+The AdminLTE-inspired shell features (icon-rail sidebar collapse,
+skip links, breadcrumb content header, header user menu, grouped
+icon nav with badge, stat-card icons, card/app footers) are
+**Flask-template-only** — they are not shared with the static
+Pages template and do not belong on the sync checklist below.
+
 ## Sync checklist vs the static Pages template
 
 These pieces are shared with `static-pages-template` and exist in

@@ -91,10 +91,22 @@ def create_app(test_config: dict | None = None) -> Flask:
     def inject_globals():
         if "csrf_token" not in session:
             session["csrf_token"] = secrets.token_urlsafe(32)
+        user = getattr(g, "user", None)
+        initials = ""
+        nav_open_items = 0
+        if user is not None:
+            parts = user["display_name"].split()
+            initials = "".join(part[0] for part in parts[:2]).upper()
+            nav_open_items = db.get_db().execute(
+                "SELECT COUNT(*) FROM items WHERE status = 'open'"
+            ).fetchone()[0]
         return {
             "csrf_token": session["csrf_token"],
-            "current_user": getattr(g, "user", None),
+            "current_user": user,
             "project_name": app.config["PROJECT_NAME"],
+            "app_version": "0.1.0",
+            "user_initials": initials,
+            "nav_open_items": nav_open_items,
         }
 
     @app.cli.command("seed-demo")
